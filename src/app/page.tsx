@@ -1,103 +1,72 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const BEFORE = `In today's fast-paced digital landscape, it's important to note that effective communication is more crucial than ever. Moreover, our innovative solution empowers teams to seamlessly navigate the complexities of collaboration, fostering synergy and driving results.`;
+
+const AFTER = `Your team loses hours to messages nobody reads twice. We built a tool that cuts the back-and-forth, so decisions happen in one thread instead of five.`;
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      <section className="mx-auto max-w-4xl px-4 pb-16 pt-20 text-center">
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-6xl">
+          Your draft, minus the robot.
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-stone-600">
+          Paste an AI-drafted email, post or page. Humanizer rewrites it the way a sharp professional editor would:
+          varied rhythm, no stock phrases, your tone and your brand voice. Every fact stays put.
+        </p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Link href="/signup" className="rounded-md bg-stone-900 px-5 py-2.5 font-medium text-white hover:bg-stone-700">
+            Start with 5 free credits
+          </Link>
+          <Link href="/pricing" className="rounded-md border border-stone-300 bg-white px-5 py-2.5 font-medium hover:bg-stone-100">
+            See pricing
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="mx-auto grid max-w-5xl gap-4 px-4 pb-20 md:grid-cols-2">
+        <div className="rounded-lg border border-stone-200 bg-white p-6">
+          <div className="text-xs font-medium uppercase tracking-wide text-stone-400">Before</div>
+          <p className="mt-3 leading-relaxed text-stone-500">{BEFORE}</p>
+        </div>
+        <div className="rounded-lg border border-stone-900 bg-white p-6">
+          <div className="text-xs font-medium uppercase tracking-wide text-stone-500">After</div>
+          <p className="mt-3 leading-relaxed">{AFTER}</p>
+        </div>
+      </section>
+
+      <section className="border-y border-stone-200 bg-white">
+        <div className="mx-auto grid max-w-5xl gap-10 px-4 py-16 md:grid-cols-3">
+          <div>
+            <h2 className="font-semibold">Written for your reader</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
+              Pick the tone, audience and format. A cold sales email and an investor update shouldn&apos;t sound the same.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-semibold">Your brand voice, kept</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
+              Add notes on how you write and the words you never use. Humanizer follows them on every rewrite.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-semibold">Edited twice</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
+              After the rewrite, a second editing pass hunts down any sentence that still sounds generic and fixes just those.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 py-16 text-center">
+        <h2 className="font-serif text-2xl font-semibold">Honest about what it does</h2>
+        <p className="mt-4 leading-relaxed text-stone-600">
+          Humanizer makes your writing better. It doesn&apos;t promise to beat AI detectors, because no tool honestly can:
+          detectors change constantly and often flag human writing too. What you get is clearer prose that sounds
+          like a person who knows what they&apos;re talking about.
+        </p>
+      </section>
+    </>
   );
 }
